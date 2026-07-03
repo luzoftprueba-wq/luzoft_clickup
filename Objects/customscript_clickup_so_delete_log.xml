@@ -1,0 +1,15 @@
+<usereventscript scriptid="customscript_clickup_so_delete_log">
+  <description>Logs Sales Order details when a Sales Order is deleted.</description>
+  <isinactive>F</isinactive>
+  <name>ClickUp Sales Order Delete Log</name>
+  <notifyadmins>F</notifyadmins>
+  <scriptfile>[/SuiteScripts/clickup_86dzgxx75/sales_order_delete_log_ue.js]</scriptfile>
+  <scriptdeployments>
+    <scriptdeployment scriptid="customdeploy_clickup_so_delete_log">
+      <isdeployed>T</isdeployed>
+      <loglevel>AUDIT</loglevel>
+      <recordtype>SALESORDER</recordtype>
+      <status>TESTING</status>
+    </scriptdeployment>
+  </scriptdeployments>
+</usereventscript>

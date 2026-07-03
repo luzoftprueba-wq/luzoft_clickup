@@ -1,0 +1,15 @@
+<usereventscript scriptid="customscript_clickup_customer_defaults">
+  <description>Assigns default Sales Rep and generated Customer Code on Customer creation.</description>
+  <isinactive>F</isinactive>
+  <name>ClickUp Customer Defaults and Code</name>
+  <notifyadmins>F</notifyadmins>
+  <scriptfile>[/SuiteScripts/clickup_86dzgxx75/customer_default_rep_code_ue.js]</scriptfile>
+  <scriptdeployments>
+    <scriptdeployment scriptid="customdeploy_clickup_customer_defaults">
+      <isdeployed>T</isdeployed>
+      <loglevel>DEBUG</loglevel>
+      <recordtype>CUSTOMER</recordtype>
+      <status>TESTING</status>
+    </scriptdeployment>
+  </scriptdeployments>
+</usereventscript>

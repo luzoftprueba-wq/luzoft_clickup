@@ -1,0 +1,10 @@
+<customentityfield scriptid="custentity_customer_code">
+  <accesslevel>2</accesslevel>
+  <appliestocustomer>T</appliestocustomer>
+  <description>Generated customer code for ClickUp 86dzgxx75 training exercise.</description>
+  <displaytype>NORMAL</displaytype>
+  <fieldtype>TEXT</fieldtype>
+  <label>Customer Code</label>
+  <showinlist>T</showinlist>
+  <storevalue>T</storevalue>
+</customentityfield>
