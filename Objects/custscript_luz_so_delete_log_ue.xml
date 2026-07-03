@@ -1,0 +1,20 @@
+<usereventscript scriptid="custscript_luz_so_delete_log_ue">
+    <name>LUZ Sales Order Delete Log UE</name>
+    <description>ClickUp 86dzgxx75: log Sales Order ID, Customer Name, and Total Amount after deletion.</description>
+    <scriptfile>[/SuiteScripts/clickup_86dzgxx75/sales_order_delete_log_ue.js]</scriptfile>
+    <isinactive>F</isinactive>
+    <notifyowner>F</notifyowner>
+    <scriptdeployments>
+        <scriptdeployment scriptid="custdeploy_luz_so_delete_log_ue">
+            <allemployees>F</allemployees>
+            <allpartners>F</allpartners>
+            <allroles>T</allroles>
+            <audslctrole></audslctrole>
+            <eventtype></eventtype>
+            <isdeployed>T</isdeployed>
+            <loglevel>AUDIT</loglevel>
+            <recordtype>SALESORDER</recordtype>
+            <status>TESTING</status>
+        </scriptdeployment>
+    </scriptdeployments>
+</usereventscript>

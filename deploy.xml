@@ -1,0 +1,5 @@
+<deploy>
+    <configuration>
+        <path>~/Objects/*</path>
+    </configuration>
+</deploy>

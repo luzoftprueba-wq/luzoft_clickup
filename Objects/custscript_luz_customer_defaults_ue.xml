@@ -1,0 +1,34 @@
+<usereventscript scriptid="custscript_luz_customer_defaults_ue">
+    <name>LUZ Customer Defaults UE</name>
+    <description>ClickUp 86dzgxx75: assign default Sales Rep and generate Customer Code on Customer creation.</description>
+    <scriptfile>[/SuiteScripts/clickup_86dzgxx75/customer_defaults_ue.js]</scriptfile>
+    <isinactive>F</isinactive>
+    <notifyowner>F</notifyowner>
+    <scriptdeployments>
+        <scriptdeployment scriptid="custdeploy_luz_customer_defaults_ue">
+            <allemployees>F</allemployees>
+            <allpartners>F</allpartners>
+            <allroles>T</allroles>
+            <audslctrole></audslctrole>
+            <eventtype></eventtype>
+            <isdeployed>T</isdeployed>
+            <loglevel>DEBUG</loglevel>
+            <recordtype>CUSTOMER</recordtype>
+            <status>TESTING</status>
+        </scriptdeployment>
+    </scriptdeployments>
+    <scriptcustomfields>
+        <scriptcustomfield scriptid="custscript_luz_default_sales_rep">
+            <fieldtype>SELECT</fieldtype>
+            <label>Default Sales Rep</label>
+            <selectrecordtype>EMPLOYEE</selectrecordtype>
+            <mandatory>F</mandatory>
+        </scriptcustomfield>
+        <scriptcustomfield scriptid="custscript_luz_customer_code_field">
+            <defaultvalue>custentity_customer_code</defaultvalue>
+            <fieldtype>TEXT</fieldtype>
+            <label>Customer Code Field ID</label>
+            <mandatory>F</mandatory>
+        </scriptcustomfield>
+    </scriptcustomfields>
+</usereventscript>
