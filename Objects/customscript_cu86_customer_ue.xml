@@ -1,0 +1,41 @@
+<usereventscript scriptid="customscript_cu86_customer_ue">
+  <description>ClickUp 86dzgxx75 - Assign default sales rep and generate customer code on customer creation.</description>
+  <isinactive>F</isinactive>
+  <name>CU 86dzgxx75 Customer Automation UE</name>
+  <notifyadmins>F</notifyadmins>
+  <notifyemails></notifyemails>
+  <notifyowner>F</notifyowner>
+  <notifyuser>F</notifyuser>
+  <scriptfile>[/SuiteScripts/clickup_86dzgxx75_customer_ue.js]</scriptfile>
+  <scriptdeployments>
+    <scriptdeployment scriptid="customdeploy_cu86_customer_ue">
+      <allemployees>F</allemployees>
+      <allpartners>F</allpartners>
+      <allroles>F</allroles>
+      <audslctrole></audslctrole>
+      <eventtype></eventtype>
+      <isdeployed>T</isdeployed>
+      <loglevel>DEBUG</loglevel>
+      <recordtype>CUSTOMER</recordtype>
+      <status>TESTING</status>
+      <title>CU 86dzgxx75 Customer Automation UE</title>
+    </scriptdeployment>
+  </scriptdeployments>
+  <scriptcustomfields>
+    <scriptcustomfield scriptid="custscript_cu86dzgxx75_default_salesrep">
+      <accesslevel>2</accesslevel>
+      <defaultchecked>F</defaultchecked>
+      <description>Internal ID of the Employee to assign when a new Customer has no Sales Rep.</description>
+      <fieldtype>SELECT</fieldtype>
+      <label>Default Sales Rep</label>
+      <selectrecordtype>EMPLOYEE</selectrecordtype>
+    </scriptcustomfield>
+    <scriptcustomfield scriptid="custscript_cu86dzgxx75_customer_code_fld">
+      <accesslevel>2</accesslevel>
+      <defaultvalue>entityid</defaultvalue>
+      <description>Customer field ID that stores the generated Customer Code. Defaults to entityid.</description>
+      <fieldtype>TEXT</fieldtype>
+      <label>Customer Code Field ID</label>
+    </scriptcustomfield>
+  </scriptcustomfields>
+</usereventscript>

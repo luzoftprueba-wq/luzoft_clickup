@@ -1,0 +1,24 @@
+<usereventscript scriptid="customscript_cu86_sales_order_ue">
+  <description>ClickUp 86dzgxx75 - Log Sales Order details after deletion.</description>
+  <isinactive>F</isinactive>
+  <name>CU 86dzgxx75 Sales Order Delete Log UE</name>
+  <notifyadmins>F</notifyadmins>
+  <notifyemails></notifyemails>
+  <notifyowner>F</notifyowner>
+  <notifyuser>F</notifyuser>
+  <scriptfile>[/SuiteScripts/clickup_86dzgxx75_sales_order_ue.js]</scriptfile>
+  <scriptdeployments>
+    <scriptdeployment scriptid="customdeploy_cu86_sales_order_ue">
+      <allemployees>F</allemployees>
+      <allpartners>F</allpartners>
+      <allroles>F</allroles>
+      <audslctrole></audslctrole>
+      <eventtype></eventtype>
+      <isdeployed>T</isdeployed>
+      <loglevel>AUDIT</loglevel>
+      <recordtype>SALESORDER</recordtype>
+      <status>TESTING</status>
+      <title>CU 86dzgxx75 Sales Order Delete Log UE</title>
+    </scriptdeployment>
+  </scriptdeployments>
+</usereventscript>
