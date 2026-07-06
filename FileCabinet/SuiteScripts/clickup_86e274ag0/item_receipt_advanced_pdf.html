@@ -1,0 +1,149 @@
+<?xml version="1.0"?>
+<!DOCTYPE pdf PUBLIC "-//big.faceless.org//report" "report-1.1.dtd">
+<pdf>
+  <head>
+    <macrolist>
+      <macro id="nlheader">
+        <table class="header" style="width: 100%;">
+          <tr>
+            <td rowspan="3">
+              <#if companyInformation.logoUrl?length != 0>
+                <img src="${companyInformation.logoUrl}" style="float: left; margin: 7px; width: 140px; height: 45px;" />
+              </#if>
+              <span class="nameandaddress">${companyInformation.companyName}</span><br />
+              <span class="nameandaddress">${companyInformation.addressText}</span>
+            </td>
+            <td align="right"><span class="title">Item Receipt</span></td>
+          </tr>
+          <tr>
+            <td align="right"><span class="number">#${record.tranid}</span></td>
+          </tr>
+          <tr>
+            <td align="right">${record.trandate}</td>
+          </tr>
+        </table>
+      </macro>
+      <macro id="nlfooter">
+        <table class="footer" style="width: 100%;">
+          <tr>
+            <td>Generated from NetSuite item receipt ${record.tranid}</td>
+            <td align="right"><pagenumber/> of <totalpages/></td>
+          </tr>
+        </table>
+      </macro>
+    </macrolist>
+    <style type="text/css">
+      * { font-family: NotoSans, Arial, sans-serif; }
+      table { font-size: 9pt; table-layout: fixed; }
+      th { font-weight: bold; font-size: 8pt; vertical-align: middle; padding: 5px 6px 3px; background-color: #e3e3e3; color: #333333; }
+      td { padding: 4px 6px; }
+      b { font-weight: bold; color: #333333; }
+      table.header td { padding: 0; font-size: 10pt; }
+      table.footer td { padding: 0; font-size: 8pt; }
+      table.itemtable th { padding-bottom: 10px; padding-top: 10px; }
+      table.body td { padding-top: 2px; }
+      span.title { font-size: 24pt; }
+      span.number { font-size: 14pt; }
+      span.nameandaddress { font-size: 9pt; }
+      .section-title { font-size: 12pt; font-weight: bold; margin-top: 12px; }
+      .small { font-size: 8pt; color: #555555; }
+    </style>
+  </head>
+  <body header="nlheader" header-height="12%" footer="nlfooter" footer-height="20pt" padding="0.5in 0.5in 0.5in 0.5in" size="Letter">
+    <table class="body" style="width: 100%; margin-top: 10px;">
+      <tr>
+        <th>Vendor</th>
+        <th>Created From</th>
+        <th>Posting Period</th>
+        <th>Memo</th>
+      </tr>
+      <tr>
+        <td>${record.entity}</td>
+        <td>${record.createdfrom}</td>
+        <td>${record.postingperiod}</td>
+        <td>${record.memo}</td>
+      </tr>
+      <tr>
+        <th>Subsidiary</th>
+        <th>Location</th>
+        <th>Department</th>
+        <th>Class</th>
+      </tr>
+      <tr>
+        <td>${record.subsidiary}</td>
+        <td>${record.location}</td>
+        <td>${record.department}</td>
+        <td>${record.class}</td>
+      </tr>
+    </table>
+
+    <#if record.item?has_content>
+      <p class="section-title">Received Items</p>
+      <table class="itemtable" style="width: 100%; margin-top: 10px;">
+        <thead>
+          <tr>
+            <th colspan="3">Item</th>
+            <th colspan="5">Description</th>
+            <th align="right">Quantity</th>
+            <th>Units</th>
+            <th>Location</th>
+          </tr>
+        </thead>
+        <#list record.item as item>
+          <tr>
+            <td colspan="3"><b>${item.item}</b><br /><span class="small">${item.itemtype}</span></td>
+            <td colspan="5">${item.description}</td>
+            <td align="right">${item.quantity}</td>
+            <td>${item.units}</td>
+            <td>${item.location}</td>
+          </tr>
+          <#if item.inventorydetail?has_content>
+            <tr>
+              <td colspan="11" class="small">Inventory Detail: ${item.inventorydetail}</td>
+            </tr>
+          </#if>
+        </#list>
+      </table>
+    </#if>
+
+    <#if record.expense?has_content>
+      <p class="section-title">Expenses</p>
+      <table class="itemtable" style="width: 100%; margin-top: 10px;">
+        <thead>
+          <tr>
+            <th>Account</th>
+            <th colspan="5">Memo</th>
+            <th>Department</th>
+            <th>Class</th>
+            <th>Location</th>
+          </tr>
+        </thead>
+        <#list record.expense as expense>
+          <tr>
+            <td>${expense.account}</td>
+            <td colspan="5">${expense.memo}</td>
+            <td>${expense.department}</td>
+            <td>${expense.class}</td>
+            <td>${expense.location}</td>
+          </tr>
+        </#list>
+      </table>
+    </#if>
+
+    <p class="section-title">Transaction Information</p>
+    <table class="body" style="width: 100%; margin-top: 10px;">
+      <tr>
+        <th>Internal ID</th>
+        <th>External ID</th>
+        <th>Created Date</th>
+        <th>Last Modified</th>
+      </tr>
+      <tr>
+        <td>${record.id}</td>
+        <td>${record.externalid}</td>
+        <td>${record.createddate}</td>
+        <td>${record.lastmodifieddate}</td>
+      </tr>
+    </table>
+  </body>
+</pdf>
